@@ -1,0 +1,82 @@
+﻿# Vanger_Task
+
+ использовал Windows 10 и VS Code
+
+------ 1
+установил 
+  python-3.12.8-amd64
+  mysql 
+  phpMyAdmin
+  Apache2.4
+
+------ 2
+создал req.pip
+```
+Django==5.2.0
+mysqlclient==2.2.4
+django-filer==3.3.1
+django-admin-sortable2==2.2.8
+easy-thumbnails==2.10.0
+django-polymorphic==3.1.0
+Pillow==10.4.0
+setuptools<70
+easy-thumbnails>=2.10
+```
+
+------ 3
+создал папку проекта vanger_task и виртуальное окружение
+```
+mkdir vanger_task
+cd vanger_task
+py -3.12 -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+------ 4
+установил зависимости
+```
+python -m pip install --upgrade pip
+pip install -r req.pip
+```
+
+------ 5
+создал проект и микросервис slider
+```
+django-admin startproject Vanger_Task
+py manage.py startapp slider
+python manage.py makemigrations
+python manage.py migrate
+```
+
+------ 6
+Реализовал необходимые для запуска приложения файлы (во вложении промпта структура проекта: файл project struct) и настроил базу данных проекта vanger_db с таблицей slider
+```
+Start-Service MySQL84
+
+mysql -u Louis -p
+> CREATE DATABASE vanger_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+> EXIT;
+
+python manage.py makemigrations slider
+python manage.py migrate
+```
+
+------ 7
+Успешно настроил админ-панель
+```
+py manage.py createsuperuser
+...
+login:    1
+password: 1
+```
+
+------ 8
+Успешно запустил и проверил приложение (бекенд и фронтенд)
+```
+py manage.py runserver
+
+http://127.0.0.1:8000/
+http://127.0.0.1:8000/admin
+
+! ошибок компиляции не обнаружил
+```
